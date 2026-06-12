@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Name — Interaction Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --mint:       #a8e6cf;      /* mint green — primary accent */
+      --mint-soft:  #c8f0df;      /* lighter hover tint */
+      --mint-dim:   #6bbf99;      /* darker mint for borders */
+      --bg:         #f7faf9;      /* near-white with green cast */
+      --bg2:        #eef6f2;      /* slightly deeper surface */
+      --ink:        #1c2b26;      /* deep forest green-black */
+      --ink-mid:    #4a6559;      /* muted body text */
+      --ink-faint:  #8caa9e;      /* placeholder / label */
+      --card:       #ffffff;
+      --border:     #d4ece0;
+      --serif:      'Lora', Georgia, serif;
+      --sans:       'DM Sans', system-ui, sans-serif;
+      --mono:       'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 5rem;
+      background: rgba(247,250,249,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem;
+      color: var(--ink-mid);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 5rem 4rem;
+      gap: 4rem;
+    }
+    .hero-text { }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--mint-dim);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 4.5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+    .h1-italic { font-style: italic; color: var(--mint-dim); }
+    .hero-bio {
+      font-size: 1rem;
+      color: var(--ink-mid);
+      max-width: 480px;
+      margin-bottom: 2rem;
+      line-height: 1.9;
+    }
+    .hero-bio strong { color: var(--ink); font-weight: 600; }
+    .hero-pills { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .pill {
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: var(--mint);
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .pill.outline {
+      background: transparent;
+      border: 1.5px solid var(--mint-dim);
+      color: var(--ink-mid);
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.7rem 1.6rem;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--ink); color: var(--mint-soft); }
+    .btn-primary:hover { background: var(--mint-dim); color: var(--ink); }
+    .btn-ghost { background: transparent; border: 1.5px solid var(--border); color: var(--ink-mid); }
+    .btn-ghost:hover { border-color: var(--mint-dim); color: var(--ink); }
+
+    /* Hero visual — botanical illustration feel */
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .hero-card {
+      width: 340px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 32px rgba(168,230,207,0.18);
+      position: relative;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; top: -2px; left: 24px; right: 24px; height: 3px;
+      background: linear-gradient(90deg, var(--mint), var(--mint-dim));
+      border-radius: 3px 3px 0 0;
+    }
+    .hc-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-faint);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .hc-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      border-left: 2px solid var(--mint);
+      padding-left: 1rem;
+    }
+    .hc-meta {
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+    }
+    .hc-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--bg2);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--mint-dim);
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5.5rem 5rem; }
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--mint-dim);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+    .section-sub { color: var(--ink-mid); margin-bottom: 3rem; font-size: 0.95rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start; }
+    .about-body p { color: var(--ink-mid); line-height: 1.9; margin-bottom: 1rem; }
+    .about-body p strong { color: var(--ink); }
+    .about-body p em { color: var(--mint-dim); font-style: italic; }
+    .about-aside { }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--mint);
+    }
+    .edu-school { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .edu-degree { color: var(--ink-mid); font-size: 0.85rem; }
+    .edu-year { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-faint); margin-top: 0.3rem; }
+    .trait-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
+    .trait {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.88rem; color: var(--ink-mid);
+    }
+    .trait-icon { font-size: 1rem; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .skill-group-title {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--mint-dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      padding: 0.28rem 0.7rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.78rem;
+      color: var(--ink-mid);
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg2); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(168,230,207,0.2);
+    }
+    .project-thumb {
+      height: 180px;
+      background: linear-gradient(135deg, var(--bg2), var(--mint));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-body { padding: 1.5rem; }
+    .project-cat {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--mint-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .project-body h3 { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .project-body p { font-size: 0.85rem; color: var(--ink-mid); line-height: 1.65; }
+    .project-dashed { border: 2px dashed var(--border); opacity: 0.65; }
+
+    /* ── READING NOTES ── */
+    #reading { background: var(--bg); }
+    .reading-intro { color: var(--ink-mid); max-width: 600px; margin-bottom: 3rem; line-height: 1.8; }
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .note-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: box-shadow 0.2s;
+    }
+    .note-card:hover { box-shadow: 0 4px 24px rgba(168,230,207,0.15); }
+    .note-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--mint);
+    }
+    .note-source { font-size: 0.8rem; color: var(--ink-faint); }
+    .note-source strong { color: var(--ink-mid); font-weight: 600; }
+    .note-tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--bg2);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--mint-dim);
+    }
+    .reading-cta {
+      margin-top: 2rem;
+      font-size: 0.88rem;
+      color: var(--ink-faint);
+      font-style: italic;
+    }
+
+    /* ── PHOTOGRAPHY ── */
+    #photography { background: var(--bg2); }
+    .photo-intro { color: var(--ink-mid); max-width: 560px; margin-bottom: 3rem; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .photo-slot {
+      background: linear-gradient(135deg, var(--bg2), var(--mint));
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .photo-slot.wide {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+    .photo-slot img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-note { margin-top: 1.5rem; font-size: 0.85rem; color: var(--ink-faint); font-style: italic; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); text-align: center; }
+    .contact-wrap { max-width: 560px; margin: 0 auto; }
+    #contact h2 { margin-bottom: 0.75rem; }
+    .contact-desc { color: var(--ink-mid); margin-bottom: 2.5rem; line-height: 1.8; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--ink-mid);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .contact-link:hover { border-color: var(--mint-dim); color: var(--ink); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 1.75rem 5rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--ink-faint);
+    }
+    footer span { font-family: var(--mono); }
+    .footer-mint { color: var(--mint-dim); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 2.5rem; }
+      .hero-visual { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .photo-grid { grid-template-columns: 1fr 1fr; }
+      .photo-slot.wide { grid-column: span 2; }
+      footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Your Name</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#reading">Reading</a></li>
+    <li><a href="#photography">Photography</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Interaction Designer · Sydney, AU</p>
+    <h1>Design that lives<br>at the <span class="h1-italic">edge</span> of<br>human experience.</h1>
+    <p class="hero-bio">
+      I'm a designer working at the crossroads of <strong>spatial computing</strong> and
+      <strong>health HCI</strong>. I read widely, shoot on film, and believe the best interfaces
+      are ones people barely notice.
+    </p>
+    <div class="hero-pills">
+      <span class="pill">MR / Spatial UI</span>
+      <span class="pill">Health HCI</span>
+      <span class="pill outline">Figma</span>
+      <span class="pill outline">Canvas</span>
+      <span class="pill outline">USYD '26</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">See my work</a>
+      <a href="#contact" class="btn btn-ghost">Say hello</a>
+    </div>
+  </div>
+
+  <!-- Hero card — previews the "reading notes" personality -->
+  <div class="hero-visual">
+    <div class="hero-card">
+      <p class="hc-label">From my reading notes ✦</p>
+      <p class="hc-quote">"Design is not just what it looks like and feels like. Design is how it works."</p>
+      <p class="hc-meta">— Steve Jobs</p>
+      <span class="hc-tag">#design-thinking</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-eyebrow">About me</p>
+  <div class="about-grid">
+    <div class="about-body">
+      <h2>Hi, I'm [Your Name].</h2>
+      <p class="section-sub">Designer, reader, photographer — in no particular order.</p>
+      <p>
+        I grew up with a love for art and visual storytelling, which took me to
+        <strong>Nanjing University of the Arts</strong> for my undergraduate degree in Design.
+        Now I'm pursuing a <strong>Master of Interaction Design &amp; Electronic Arts</strong>
+        at the <em>University of Sydney</em>, where I'm deepening my focus on
+        how humans and machines share space.
+      </p>
+      <p>
+        My research gravitates toward two areas: <strong>spatial computing and mixed reality</strong>,
+        where I'm fascinated by what interaction looks like when screens disappear;
+        and <strong>Health HCI</strong>, where thoughtful design can genuinely reduce
+        harm and improve lives.
+      </p>
+      <p>
+        Outside the studio, I'm usually reading, out with my camera, or deep in a conversation
+        I never want to end. I'm an extrovert who thinks best in dialogue.
+      </p>
+    </div>
+    <div class="about-aside">
+      <div class="edu-card">
+        <div class="edu-school">University of Sydney</div>
+        <div class="edu-degree">Master of Interaction Design &amp; Electronic Arts</div>
+        <div class="edu-year">2024 — Present · Sydney, Australia</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-school">Nanjing University of the Arts</div>
+        <div class="edu-degree">Bachelor of Design</div>
+        <div class="edu-year">2020 — 2024 · Nanjing, China</div>
+      </div>
+      <div class="trait-list">
+        <div class="trait"><span class="trait-icon">📚</span> Long-form reader &amp; note-taker</div>
+        <div class="trait"><span class="trait-icon">📷</span> Photography enthusiast</div>
+        <div class="trait"><span class="trait-icon">🌏</span> Bilingual — Chinese &amp; English</div>
+        <div class="trait"><span class="trait-icon">🤝</span> Extrovert, loves collaboration</div>
+        <div class="trait"><span class="trait-icon">🎓</span> Researching MR + Health HCI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-eyebrow">Skills</p>
+  <h2>What I work with</h2>
+  <p class="section-sub">Tools, methods, and languages I use day to day.</p>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Design Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Canvas</span>
+        <span class="skill-tag">Prototyping</span>
+        <span class="skill-tag">Wireframing</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Research</div>
+      <div class="skill-tags">
+        <span class="skill-tag">User Research</span>
+        <span class="skill-tag">Usability Testing</span>
+        <span class="skill-tag">Human Factors</span>
+        <span class="skill-tag">Heuristic Eval.</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Frontend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">GitHub</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Specialisms</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Spatial UI / XR</span>
+        <span class="skill-tag">Health HCI</span>
+        <span class="skill-tag">Visual Design</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Chinese (Native)</span>
+        <span class="skill-tag">English (Fluent)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-eyebrow">Work</p>
+  <h2>Selected Projects</h2>
+  <p class="section-sub">Replace these placeholders with your real work as it grows.</p>
+  <div class="projects-grid">
+    <div class="project-card project-dashed">
+      <div class="project-thumb">🥽</div>
+      <div class="project-body">
+        <p class="project-cat">MR / Spatial UI</p>
+        <h3>Your Project Title</h3>
+        <p>A brief description of the problem you solved and the approach you took.</p>
+      </div>
+    </div>
+    <div class="project-card project-dashed">
+      <div class="project-thumb">🏥</div>
+      <div class="project-body">
+        <p class="project-cat">Health HCI</p>
+        <h3>Your Project Title</h3>
+        <p>A brief description of the problem you solved and the approach you took.</p>
+      </div>
+    </div>
+    <div class="project-card project-dashed">
+      <div class="project-thumb">✦</div>
+      <div class="project-body">
+        <p class="project-cat">Interaction Design</p>
+        <h3>Your Project Title</h3>
+        <p>A brief description of the problem you solved and the approach you took.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- READING NOTES -->
+<section id="reading">
+  <p class="section-eyebrow">Reading notes</p>
+  <h2>Words that stayed with me</h2>
+  <p class="reading-intro">
+    I read every day and keep a habit of writing down sentences that stop me mid-page.
+    These are a few of them — collected from books on design, technology, and life.
+  </p>
+  <div class="notes-grid">
+    <div class="note-card">
+      <p class="note-quote">"Good design is as little design as possible."</p>
+      <p class="note-source">— <strong>Dieter Rams</strong>, Ten Principles for Good Design</p>
+      <span class="note-tag">#design</span>
+    </div>
+    <div class="note-card">
+      <p class="note-quote">"The ability to simplify means to eliminate the unnecessary so that the necessary may speak."</p>
+      <p class="note-source">— <strong>Hans Hofmann</strong></p>
+      <span class="note-tag">#simplicity</span>
+    </div>
+    <div class="note-card">
+      <p class="note-quote">"Technology is neither good nor bad; nor is it neutral."</p>
+      <p class="note-source">— <strong>Melvin Kranzberg</strong>, Kranzberg's First Law</p>
+      <span class="note-tag">#tech-ethics</span>
+    </div>
+    <div class="note-card">
+      <p class="note-quote">"We shape our tools, and thereafter our tools shape us."</p>
+      <p class="note-source">— <strong>Marshall McLuhan</strong></p>
+      <span class="note-tag">#HCI</span>
+    </div>
+    <div class="note-card">
+      <p class="note-quote">Replace with one of your own favourite passages — something that moved you.</p>
+      <p class="note-source">— <strong>Book Title</strong>, Author Name</p>
+      <span class="note-tag">#your-tag</span>
+    </div>
+    <div class="note-card">
+      <p class="note-quote">Replace with one of your own favourite passages — something that moved you.</p>
+      <p class="note-source">— <strong>Book Title</strong>, Author Name</p>
+      <span class="note-tag">#your-tag</span>
+    </div>
+  </div>
+  <p class="reading-cta">More notes added as I read — this page grows with me.</p>
+</section>
+
+<hr class="divider">
+
+<!-- PHOTOGRAPHY -->
+<section id="photography">
+  <p class="section-eyebrow">Photography</p>
+  <h2>Seeing the world slowly</h2>
+  <p class="photo-intro" style="color:var(--ink-mid); margin-bottom:2.5rem;">
+    Photography taught me to notice things. I shoot wherever life takes me —
+    streets, light, people, quiet moments between moments.
+  </p>
+  <!-- Replace these slots with your actual <img> tags -->
+  <div class="photo-grid">
+    <div class="photo-slot wide">📷 Upload your favourite wide shot here</div>
+    <div class="photo-slot">🌿</div>
+    <div class="photo-slot">🌇</div>
+    <div class="photo-slot">🌊</div>
+    <div class="photo-slot wide">Upload another wide shot here</div>
+  </div>
+  <p class="photo-note">To add your own photos: replace the emoji slots above with &lt;img src="your-photo.jpg" alt="description"&gt;</p>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <p class="section-eyebrow">Contact</p>
+    <h2>Let's talk</h2>
+    <p class="contact-desc">
+      I'm open to research collaborations, internship opportunities, and creative projects.
+      If something on this page resonated with you, I'd love to hear from you.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:your.professional@gmail.com" class="contact-link">✉ your.professional@gmail.com</a>
+      <a href="https://linkedin.com/in/yourprofile" class="contact-link" target="_blank">LinkedIn</a>
+      <a href="https://github.com/yourusername" class="contact-link" target="_blank">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Your Name</span>
+  <span class="footer-mint">Interaction Designer · Sydney, AU · USYD IDEA</span>
+</footer>
+
+</body>
+</html>
